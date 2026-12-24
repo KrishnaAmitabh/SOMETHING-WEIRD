@@ -51,17 +51,20 @@ const blooperBtn = document.getElementById("blooper-btn");
 const blooperText = document.getElementById("blooper-text");
 
 /* ========== MAIN HOOK: PLEASE BUTTON -> TIMER -> AUTO OPEN ========== */
+/* ========== MAIN HOOK: PLEASE BUTTON -> TIMER -> OPEN SITE BTN ========== */
+const openSiteBtn = document.getElementById("open-site-btn");
+let readySite = null;
+
 pleaseBtn.addEventListener("click", () => {
   if (timerId) clearInterval(timerId);
 
-  const targetSite = getRandomSite();
+  readySite = getRandomSite();
   let secondsLeft = 3;
 
+  openSiteBtn.classList.add("hidden");
   timerNum.textContent = secondsLeft;
   timerCard.classList.remove("hidden");
   pleaseBtn.disabled = true;
-
-  // AGAR MONETAG DIRECT LINK / VIGNETTE FUNCTION TRIG KARNA HO TOH YAHAN CALL KARO
 
   timerId = setInterval(() => {
     secondsLeft -= 1;
@@ -70,12 +73,28 @@ pleaseBtn.addEventListener("click", () => {
     if (secondsLeft <= 0) {
       clearInterval(timerId);
       timerId = null;
-      window.open(targetSite, "_blank", "noopener,noreferrer");
-
-      timerCard.classList.add("hidden");
-      pleaseBtn.disabled = false;
+      openSiteBtn.classList.remove("hidden");
     }
   }, 1000);
+});
+
+openSiteBtn.addEventListener("click", () => {
+  if (readySite) {
+    window.open(readySite, "_blank", "noopener,noreferrer");
+  }
+  timerCard.classList.add("hidden");
+  openSiteBtn.classList.add("hidden");
+  pleaseBtn.disabled = false;
+});
+
+cancelBtn.addEventListener("click", () => {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  timerCard.classList.add("hidden");
+  openSiteBtn.classList.add("hidden");
+  pleaseBtn.disabled = false;
 });
 
 cancelBtn.addEventListener("click", () => {
