@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='32' height='32' transform='rotate(-8 22 26)' fill='%23ff5ca8' stroke='%23111' stroke-width='4'/%3E%3Cpolygon points='32,8 58,20 48,54 24,44' fill='%23a8ff3e' stroke='%23111' stroke-width='4'/%3E%3Ccircle cx='28' cy='28' r='6' fill='%23111'/%3E%3C/svg%3E" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>somewhere weird</title>
+
+  <!-- Crisp typewriter / indie-web fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- PASTE MONETAG HEADER / IN-PAGE PUSH SCRIPT HERE -->
+</head>
+<body>
+
+  <!-- Top Random Marquee Strip -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>nothing to see here // </span>
+      <span>still clicking? // </span>
+      <span>do not press the yellow thing // </span>
+      <span>100% pointless // </span>
+      <span>maybe go outside // </span>
+      <span>404 brain not found // </span>
+      <span>nothing to see here // </span>
+      <span>still clicking? // </span>
+      <span>do not press the yellow thing // </span>
+      <span>100% pointless // </span>
+      <span>maybe go outside // </span>
+      <span>404 brain not found // </span>
+    </div>
+  </div>
+
+  <!-- Minimal Header with Weird Shape-Only Logo -->
+  <header class="site-header">
+    <div class="weird-logo" id="weird-logo" title="click?">
+      <!-- Abstract weird vector shape (no text) -->
+      <svg viewBox="0 0 80 48" width="68" height="40">
+  <rect x="10" y="6" width="32" height="32" fill="#00e5ff" stroke="#111" stroke-width="3.5" />
+  <polygon points="48,8 74,40 38,40" fill="#ff5e5b" stroke="#111" stroke-width="3.5" />
+</svg>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SCREEN 1: Main Hook (Above the fold) -->
+    <section class="hero">
+      <h1 class="hero-title">Take me to a <span class="highlight">weird</span> website</h1>
+
+      <button class="chunky-btn btn-main" id="please-btn">
+        PLEASE ↴
+      </button>
+
+      <!-- Countdown & Monetag Ad Box (shows after clicking PLEASE) -->
+      <div class="timer-card hidden" id="timer-card">
+        <p class="timer-text">opening in <strong id="timer-num">3</strong>s...</p>
+
+        <!-- MONETAG VIGNETTE / BANNER AD SLOT -->
+        <div class="ad-box" id="ad-box">
+          ad space
+        </div>
+
+        <button class="tiny-link" id="cancel-btn">nevermind</button>
+      </div>
+    </section>
+
+    <!-- Subtle Divider -->
+    <div class="divider">
+      <span>scroll down / explore more</span>
+      <div class="arrow-down">↓</div>
+    </div>
+
+    <!-- SCREEN 2: Explore Buttons (Future Websites & OS) -->
+    <section class="explore">
+      <div class="btn-row">
+        <button class="chunky-btn btn-pink" data-soon="computer">
+          Explore the computer
+        </button>
+
+        <button class="chunky-btn btn-blue" data-soon="other">
+          Explore other stuff
+        </button>
+
+        <button class="chunky-btn btn-mint" data-soon="surprise">
+          Surprise me
+        </button>
+      </div>
+
+      <!-- Small status message when clicking upcoming buttons -->
+      <p class="status-note" id="status-note"></p>
+    </section>
+
+  </main>
+
+  <!-- Tiny Blooper / Easter Egg Footer -->
+  <footer class="site-footer">
+    <button class="blooper-btn" id="blooper-btn">don't touch this</button>
+    <p class="blooper-text hidden" id="blooper-text"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* ========== RESET & BASE ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #eae8e1;         /* Dull off-white paper */
+  --ink: #171717;
+  --muted: #5f5d57;
+  --yellow: #ffd43b;     /* Main PLEASE button */
+  --pink: #f497b6;       /* Explore the computer */
+  --blue: #9bc4dc;       /* Explore other stuff */
+  --mint: #a2d3a8;       /* Surprise me */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+  background-size: 14px 14px;
+  color: var(--ink);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* ========== TOP RANDOM MARQUEE ========== */
+.marquee-bar {
+  width: 100%;
+  background: var(--ink);
+  color: #f4f2ec;
+  border-bottom: 2.5px solid var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: scrollMarquee 22s linear infinite;
+}
+
+.marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ========== HEADER & WEIRD SHAPE LOGO ========== */
+.site-header {
+  padding: 18px 22px 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.weird-logo {
+  cursor: pointer;
+  display: inline-flex;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.weird-logo:hover {
+  transform: rotate(12deg) scale(1.1);
+}
+
+.weird-logo:active {
+  transform: rotate(-18deg) scale(0.92);
+}
+
+/* ========== MAIN CONTAINER ========== */
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ========== SCREEN 1: HERO HOOK ========== */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+  padding: 40px 0 20px;
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.highlight {
+  display: inline-block;
+  background: var(--yellow);
+  padding: 0 10px;
+  border: 2.5px solid var(--ink);
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ========== CHUNKY RETRO BUTTONS ========== */
+.chunky-btn {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.chunky-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.chunky-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-main {
+  background: var(--yellow);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  padding: 16px 46px;
+  letter-spacing: 1px;
+}
+
+/* ========== COUNTDOWN & MONETAG AD BOX ========== */
+.timer-card {
+  margin-top: 6px;
+  width: 100%;
+  max-width: 360px;
+  background: #f8f6f1;
+  border: 2.5px dashed var(--ink);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-text {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ad-box {
+  width: 100%;
+  min-height: 90px;
+  background: #edeae2;
+  border: 1.5px dashed #8a867c;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tiny-link {
+  background: none;
+  border: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tiny-link:hover {
+  color: var(--ink);
+}
+
+/* ========== DIVIDER ========== */
+.divider {
+  text-align: center;
+  margin: 20px 0 40px;
+  color: var(--muted);
+  font-size: 13px;
+  position: relative;
+}
+
+.divider span {
+  background: var(--bg);
+  padding: 0 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  border-top: 2px dashed #9b978d;
+  z-index: 0;
+}
+
+.arrow-down {
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--ink);
+  animation: bounceDown 1.8s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ========== SCREEN 2: EXPLORE BUTTONS ========== */
+.explore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.btn-pink,
+.btn-blue,
+.btn-mint {
+  font-size: 15px;
+  padding: 14px 24px;
+  flex: 1 1 210px;
+  max-width: 250px;
+}
+
+.btn-pink { background: var(--pink); }
+.btn-blue { background: var(--blue); }
+.btn-mint { background: var(--mint); }
+
+.status-note {
+  min-height: 22px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ========== FOOTER BLOOPER / EASTER EGG ========== */
+.site-footer {
+  text-align: center;
+  padding: 20px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.blooper-btn {
+  background: none;
+  border: 1.5px dotted #8a867c;
+  padding: 4px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.blooper-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.blooper-text {
+  font-size: 12px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 4px 10px;
+  transform: rotate(-1deg);
+}
+
+/* ========== UTILITY ========== */
+.hidden {
+  display: none !important;
+}
